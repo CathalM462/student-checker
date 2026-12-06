@@ -1,0 +1,59 @@
+
+name: Student Validation Tests
+
+on:
+  push:
+    branches:
+      - development
+  pull_request:
+    branches:
+      - development
+
+jobs:
+  student-validation-tests:
+    name: Test Student Script
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Make Script Executable
+        run: chmod +x student-check.sh
+
+      - name: Test Valid Student Details
+        run: |
+          if ./student-check.sh Cathal 12345678 | grep -q "^PASS$"; then
+            echo "Valid student test passed"
+          else
+            echo "Valid student test failed"
+            exit 1
+          fi
+
+      - name: Test Name Too Long
+        run: |
+          if ./student-check.sh Cathal1234567890 12345678 | grep -q "^FAIL"; then
+            echo "Long name test passed"
+          else
+            echo "Long name test failed"
+            exit 1
+          fi
+
+      - name: Test Student ID Too Long
+        run: |
+          if ./student-check.sh Cathal 123456789 | grep -q "^FAIL"; then
+            echo "Long ID test passed"
+          else
+            echo "Long ID test failed"
+            exit 1
+          fi
+
+      - name: Test Incorrect Number of Arguments
+        run: |
+          if ./student-check.sh Cathal | grep -q "^FAIL"; then
+            echo "Argument test passed"
+          else
+            echo "Argument test failed"
+            exit 1
+          fi
+
