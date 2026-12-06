@@ -32,7 +32,7 @@ jobs:
 
       - name: Test Name Too Long
         run: |
-          if ./student-check.sh Cathal1234567890 12345678 | grep -q "^FAIL"; then
+          if ./student-check.sh Cathal1234567890222222222 12345678 | grep -q "^FAIL"; then
             echo "Long name test passed"
           else
             echo "Long name test failed"
